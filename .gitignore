@@ -1,0 +1,44 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# Power BI temporary files
+*.tmp
+
+# Customer data
+data/
+*.csv
+*.xlsx
+
+# Python environment
+venv/
+.venv/
+
+# Temporary files
+__pycache__/
+.ipynb_checkpoints/
+
+# Power BI reports (may contain customer data)
+powerBI/*.pbix
+
+.virtual_documents/
+anaconda_projects/

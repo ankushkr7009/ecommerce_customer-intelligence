@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Intelligence | Churn Prediction</title>
+
+    <link rel="stylesheet" href="../dashboard/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <span>CustomerIQ</span>
+            </div>
+
+            <p class="menu-label">MAIN MENU</p>
+
+            <nav>
+                <a href="#" class="nav-item active">
+                    <span>▦</span> Churn Prediction
+                </a>
+                <a href="#prediction" class="nav-item">
+                    <span>◈</span> Customer Analysis
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="online-dot"></div>
+                Model API Connected
+            </div>
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">Analytics / Prediction</p>
+                    <h2>Customer Intelligence</h2>
+                </div>
+
+                <div class="user-profile">
+                    <div class="avatar">DS</div>
+                    <span>Data Scientist</span>
+                </div>
+            </header>
+
+
+            <section class="welcome">
+                <div>
+                    <p class="eyebrow">MACHINE LEARNING PLATFORM</p>
+                    <h1>Customer Churn Prediction</h1>
+                    <p>
+                        Identify customers at risk of leaving
+                        using your XGBoost machine learning model.
+                    </p>
+                </div>
+                <div class="welcome-icon">✦</div>
+            </section>
+
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Prediction Engine</p>
+                    <h3>XGBoost</h3>
+                    <span class="stat-note">Machine Learning</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Input Features</p>
+                    <h3>02</h3>
+                    <span class="stat-note">Frequency & Monetary</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>API Status</p>
+                    <h3 class="connected">● Online</h3>
+                    <span class="stat-note">Flask Backend</span>
+                </div>
+
+            </section>
+
+
+            <section class="content-grid" id="prediction">
+
+                <div class="panel prediction-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">CUSTOMER INPUT</p>
+                            <h2>Analyze a Customer</h2>
+                        </div>
+                        <span class="panel-icon">⌘</span>
+                    </div>
+
+                    <p class="description">
+                        Enter customer purchasing information
+                        to estimate their churn probability.
+                    </p>
+
+                    <form id="predictionForm">
+
+                        <div class="form-group">
+                            <label for="frequency">
+                                Purchase Frequency
+                            </label>
+
+                            <input
+                                type="number"
+                                id="frequency"
+                                min="0"
+                                step="any"
+                                placeholder="e.g. 5"
+                                required
+                            >
+
+                            <small>
+                                Number of purchases made by the customer.
+                            </small>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="monetary">
+                                Monetary Value
+                            </label>
+
+                            <input
+                                type="number"
+                                id="monetary"
+                                min="0"
+                                step="any"
+                                placeholder="e.g. 1500"
+                                required
+                            >
+
+                            <small>
+                                Total monetary value of customer purchases.
+                            </small>
+                        </div>
+
+
+                        <button type="submit" id="predictButton">
+                            <span id="buttonText">Predict Customer Churn</span>
+                            <span> → </span>
+                        </button>
+
+                    </form>
+
+                    <p class="privacy-note">
+                        ✦ Prediction generated by your trained XGBoost model.
+                    </p>
+
+                </div>
+
+
+                <div class="panel result-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">MODEL OUTPUT</p>
+                            <h2>Prediction Results</h2>
+                        </div>
+                    </div>
+
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-icon">◎</div>
+                        <h3>Waiting for Analysis</h3>
+                        <p>
+                            Enter customer information and click
+                            the prediction button to see results.
+                        </p>
+                    </div>
+
+
+                    <div id="resultContent" hidden>
+
+                        <div class="result-status" id="statusBox">
+                            <span id="statusIcon">●</span>
+                            <div>
+                                <small>Customer Status</small>
+                                <h3 id="churnStatus">Active</h3>
+                            </div>
+                        </div>
+
+                        <div class="probability-section">
+                            <p>Churn Probability</p>
+
+                            <div class="probability-value">
+                                <h1 id="probabilityValue">0%</h1>
+                                <span>Model estimate</span>
+                            </div>
+
+                            <div class="progress-track">
+                                <div
+                                    class="progress-fill"
+                                    id="progressFill"
+                                ></div>
+                            </div>
+                        </div>
+
+                        <div class="result-details">
+                            <div>
+                                <span>Prediction Class</span>
+                                <strong id="predictionClass">0</strong>
+                            </div>
+
+                            <div>
+                                <span>Model</span>
+                                <strong>XGBoost</strong>
+                            </div>
+                        </div>
+
+                        <div class="result-message" id="resultMessage">
+                            Customer is classified as Active.
+                        </div>
+
+                    </div>
+
+                    <div id="errorMessage" class="error-message" hidden></div>
+
+                </div>
+
+            </section>
+
+            <footer>
+                E-commerce Customer Intelligence Platform
+                <span>Powered by Python & XGBoost</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="../dashboard/script.js"></script>
+
+</body>
+</html>
